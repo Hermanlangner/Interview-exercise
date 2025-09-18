@@ -333,7 +333,7 @@ namespace Interview.Trees.Tests
         }
 
         [Theory]
-        [InlineData(1, 3, 4)] // LCA is node 4
+        [InlineData(1, 3, 2)] // LCA is node 2
         [InlineData(5, 7, 6)] // LCA is node 6
         [InlineData(1, 7, 4)] // LCA is node 4
         public void FindLCAInBST_ShouldFindLCAEfficiently(int p, int q, int expectedLCA)
