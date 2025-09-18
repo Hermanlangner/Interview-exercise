@@ -3,7 +3,7 @@
 A comprehensive C# interview exercise focusing on Recursion and Tree data structures with examples, exercises, and tests.
 
 ## Task
-- Select 1 basic, 1 intermediate from recursion + tree
+- Select 1 basic, 1 intermediate from both recursion and tree (4 in total)
 - None of these exercises are meant to trick you, they all have implementations with passing tests, but it's possible that there was an error in setting up, so if something feels incorrect, do what you think is correct and let us know.
 
 ## Pre-reading
@@ -11,6 +11,16 @@ A comprehensive C# interview exercise focusing on Recursion and Tree data struct
 - https://en.wikipedia.org/wiki/Tree_(abstract_data_type)
 - https://www.geeksforgeeks.org/dsa/introduction-to-tree-data-structure/
 - https://www.freecodecamp.org/news/all-you-need-to-know-about-tree-data-structures-bceacb85490c/
+
+## Additional Resources
+
+### Recursion
+- [Recursion in C# - Microsoft Docs](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/methods#recursion)
+- [Dynamic Programming and Memoization](https://www.geeksforgeeks.org/memoization-1d-2d-and-3d/)
+
+### Trees
+- [Binary Tree Visualization Tool](https://visualgo.net/en/bst)
+- [Tree Traversal Animations](https://www.cs.usfca.edu/~galles/visualization/BST.html)
 
 ## Project Structure
 
@@ -294,15 +304,6 @@ If you see errors about .NET version mismatch:
 - Recursion files: `Interview.Recursion` and `Interview.Recursion.Tests`
 - Tree files: `Interview.Trees` and `Interview.Trees.Tests`
 
-## Additional Resources
-
-### Recursion
-- [Recursion in C# - Microsoft Docs](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/methods#recursion)
-- [Dynamic Programming and Memoization](https://www.geeksforgeeks.org/memoization-1d-2d-and-3d/)
-
-### Trees
-- [Binary Tree Visualization Tool](https://visualgo.net/en/bst)
-- [Tree Traversal Animations](https://www.cs.usfca.edu/~galles/visualization/BST.html)
 
 ## Contributing
 Feel free to add more exercises or improve existing ones. Ensure all new exercises include:
