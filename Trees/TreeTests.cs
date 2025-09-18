@@ -405,254 +405,209 @@ namespace Interview.Trees.Tests
         [Fact]
         public void CountLeaves_ShouldCountLeafNodes()
         {
-            // Uncomment when implemented
-            // var tree = CreateTestTree();
-            // Assert.Equal(3, TreeExercise.CountLeaves(tree));
-            // Assert.Equal(0, TreeExercise.CountLeaves(null));
-            // Assert.Equal(1, TreeExercise.CountLeaves(new TreeNode(1)));
-
-            Assert.True(true, "Test ready for implementation");
+            var tree = CreateTestTree();
+            Assert.Equal(3, TreeExercise.CountLeaves(tree));
+            Assert.Equal(0, TreeExercise.CountLeaves(null));
+            Assert.Equal(1, TreeExercise.CountLeaves(new TreeNode(1)));
         }
 
         [Fact]
         public void SumOfNodes_ShouldCalculateSum()
         {
-            // Uncomment when implemented
-            // var tree = CreateTestTree();
-            // Assert.Equal(15, TreeExercise.SumOfNodes(tree)); // 1+2+3+4+5
-            // Assert.Equal(0, TreeExercise.SumOfNodes(null));
-            // Assert.Equal(10, TreeExercise.SumOfNodes(new TreeNode(10)));
-
-            Assert.True(true, "Test ready for implementation");
+            var tree = CreateTestTree();
+            Assert.Equal(15, TreeExercise.SumOfNodes(tree)); // 1+2+3+4+5
+            Assert.Equal(0, TreeExercise.SumOfNodes(null));
+            Assert.Equal(10, TreeExercise.SumOfNodes(new TreeNode(10)));
         }
 
         [Fact]
         public void MinDepth_ShouldFindMinimumDepth()
         {
-            // Uncomment when implemented
-            // var tree = CreateTestTree();
-            // Assert.Equal(2, TreeExercise.MinDepth(tree)); // Path to node 3
+            var tree = CreateTestTree();
+            Assert.Equal(2, TreeExercise.MinDepth(tree)); // Path to node 3
 
-            // var unbalanced = new TreeNode(1,
-            //     new TreeNode(2,
-            //         new TreeNode(3),
-            //         null),
-            //     null);
-            // Assert.Equal(3, TreeExercise.MinDepth(unbalanced));
-
-            Assert.True(true, "Test ready for implementation");
+            var unbalanced = new TreeNode(1,
+                new TreeNode(2,
+                    new TreeNode(3),
+                    null),
+                null);
+            Assert.Equal(3, TreeExercise.MinDepth(unbalanced));
         }
 
         [Fact]
         public void InOrderIterative_ShouldTraverseCorrectly()
         {
-            // Uncomment when implemented
-            // var tree = CreateBST();
-            // var result = TreeExercise.InOrderIterative(tree);
-            // Assert.Equal(new[] { 1, 2, 3, 4, 5, 6, 7 }, result);
-            // Assert.Empty(TreeExercise.InOrderIterative(null));
-
-            Assert.True(true, "Test ready for implementation");
+            var tree = CreateBST();
+            var result = TreeExercise.InOrderIterative(tree);
+            Assert.Equal(new[] { 1, 2, 3, 4, 5, 6, 7 }, result);
+            Assert.Empty(TreeExercise.InOrderIterative(null));
         }
 
         [Fact]
         public void ZigzagLevelOrder_ShouldAlternateDirections()
         {
-            // Uncomment when implemented
-            // var tree = CreateBST();
-            // var result = TreeExercise.ZigzagLevelOrder(tree);
-            // Assert.Equal(3, result.Count);
-            // Assert.Equal(new[] { 4 }, result[0]);
-            // Assert.Equal(new[] { 6, 2 }, result[1]); // Right to left
-            // Assert.Equal(new[] { 1, 3, 5, 7 }, result[2]); // Left to right
-
-            Assert.True(true, "Test ready for implementation");
+            var tree = CreateBST();
+            var result = TreeExercise.ZigzagLevelOrder(tree);
+            Assert.Equal(3, result.Count);
+            Assert.Equal(new[] { 4 }, result[0]);
+            Assert.Equal(new[] { 6, 2 }, result[1]); // Right to left
+            Assert.Equal(new[] { 1, 3, 5, 7 }, result[2]); // Left to right
         }
 
         [Fact]
         public void IsHeightBalanced_ShouldCheckBalance()
         {
-            // Uncomment when implemented
-            // var balanced = CreateTestTree();
-            // Assert.True(TreeExercise.IsHeightBalanced(balanced));
+            var balanced = CreateTestTree();
+            Assert.True(TreeExercise.IsHeightBalanced(balanced));
 
-            // var unbalanced = new TreeNode(1,
-            //     new TreeNode(2,
-            //         new TreeNode(3),
-            //         null),
-            //     null);
-            // Assert.False(TreeExercise.IsHeightBalanced(unbalanced));
-
-            Assert.True(true, "Test ready for implementation");
+            var unbalanced = new TreeNode(1,
+                new TreeNode(2,
+                    new TreeNode(3),
+                    null),
+                null);
+            Assert.False(TreeExercise.IsHeightBalanced(unbalanced));
         }
 
         [Fact]
         public void IsCompleteBinaryTree_ShouldCheckCompleteness()
         {
-            // Uncomment when implemented
-            // var complete = new TreeNode(1,
-            //     new TreeNode(2,
-            //         new TreeNode(4),
-            //         new TreeNode(5)),
-            //     new TreeNode(3,
-            //         new TreeNode(6),
-            //         null));
-            // Assert.True(TreeExercise.IsCompleteBinaryTree(complete));
+            var complete = new TreeNode(1,
+                new TreeNode(2,
+                    new TreeNode(4),
+                    new TreeNode(5)),
+                new TreeNode(3,
+                    new TreeNode(6),
+                    null));
+            Assert.True(TreeExercise.IsCompleteBinaryTree(complete));
 
-            // var notComplete = new TreeNode(1,
-            //     new TreeNode(2,
-            //         null,
-            //         new TreeNode(4)),
-            //     new TreeNode(3));
-            // Assert.False(TreeExercise.IsCompleteBinaryTree(notComplete));
-
-            Assert.True(true, "Test ready for implementation");
+            var notComplete = new TreeNode(1,
+                new TreeNode(2,
+                    null,
+                    new TreeNode(4)),
+                new TreeNode(3));
+            Assert.False(TreeExercise.IsCompleteBinaryTree(notComplete));
         }
 
         [Fact]
         public void LevelMaximums_ShouldFindMaxAtEachLevel()
         {
-            // Uncomment when implemented
-            // var tree = new TreeNode(1,
-            //     new TreeNode(3,
-            //         new TreeNode(5),
-            //         new TreeNode(3)),
-            //     new TreeNode(2,
-            //         null,
-            //         new TreeNode(9)));
-            // var result = TreeExercise.LevelMaximums(tree);
-            // Assert.Equal(new[] { 1, 3, 9 }, result);
-
-            Assert.True(true, "Test ready for implementation");
+            var tree = new TreeNode(1,
+                new TreeNode(3,
+                    new TreeNode(5),
+                    new TreeNode(3)),
+                new TreeNode(2,
+                    null,
+                    new TreeNode(9)));
+            var result = TreeExercise.LevelMaximums(tree);
+            Assert.Equal(new[] { 1, 3, 9 }, result);
         }
 
         [Fact]
         public void PathsWithSum_ShouldFindValidPaths()
         {
-            // Uncomment when implemented
-            // var tree = new TreeNode(5,
-            //     new TreeNode(4,
-            //         new TreeNode(11,
-            //             new TreeNode(7),
-            //             new TreeNode(2)),
-            //         null),
-            //     new TreeNode(8,
-            //         new TreeNode(13),
-            //         new TreeNode(4,
-            //             new TreeNode(5),
-            //             new TreeNode(1))));
+            var tree = new TreeNode(5,
+                new TreeNode(4,
+                    new TreeNode(11,
+                        new TreeNode(7),
+                        new TreeNode(2)),
+                    null),
+                new TreeNode(8,
+                    new TreeNode(13),
+                    new TreeNode(4,
+                        new TreeNode(5),
+                        new TreeNode(1))));
 
-            // var result = TreeExercise.PathsWithSum(tree, 22);
-            // Assert.Equal(2, result.Count);
-            // // Paths: [5,4,11,2] and [5,8,4,5]
-
-            Assert.True(true, "Test ready for implementation");
+            var result = TreeExercise.PathsWithSum(tree, 22);
+            Assert.Equal(2, result.Count);
+            // Paths: [5,4,11,2] and [5,8,4,5]
         }
 
         [Fact]
         public void FindDistance_ShouldCalculateDistance()
         {
-            // Uncomment when implemented
-            // var tree = CreateTestTree();
-            // Assert.Equal(2, TreeExercise.FindDistance(tree, 4, 5)); // Same parent
-            // Assert.Equal(3, TreeExercise.FindDistance(tree, 4, 3)); // Different subtrees
-            // Assert.Equal(-1, TreeExercise.FindDistance(tree, 4, 10)); // 10 doesn't exist
-
-            Assert.True(true, "Test ready for implementation");
+            var tree = CreateTestTree();
+            Assert.Equal(2, TreeExercise.FindDistance(tree, 4, 5)); // Same parent
+            Assert.Equal(3, TreeExercise.FindDistance(tree, 4, 3)); // Different subtrees
+            Assert.Equal(-1, TreeExercise.FindDistance(tree, 4, 10)); // 10 doesn't exist
         }
 
         [Fact]
         public void FlattenTree_ShouldCreateLinkedList()
         {
-            // Uncomment when implemented
-            // var tree = CreateTestTree();
-            // TreeExercise.FlattenTree(tree);
+            var tree = CreateTestTree();
+            TreeExercise.FlattenTree(tree);
 
-            // // Verify flattened structure
-            // Assert.Equal(1, tree.Value);
-            // Assert.Null(tree.Left);
-            // Assert.Equal(2, tree.Right.Value);
-            // Assert.Null(tree.Right.Left);
-            // Assert.Equal(4, tree.Right.Right.Value);
-            // Assert.Null(tree.Right.Right.Left);
-            // Assert.Equal(5, tree.Right.Right.Right.Value);
-            // Assert.Null(tree.Right.Right.Right.Left);
-            // Assert.Equal(3, tree.Right.Right.Right.Right.Value);
-
-            Assert.True(true, "Test ready for implementation");
+            // Verify flattened structure
+            Assert.Equal(1, tree.Value);
+            Assert.Null(tree.Left);
+            Assert.Equal(2, tree.Right.Value);
+            Assert.Null(tree.Right.Left);
+            Assert.Equal(4, tree.Right.Right.Value);
+            Assert.Null(tree.Right.Right.Left);
+            Assert.Equal(5, tree.Right.Right.Right.Value);
+            Assert.Null(tree.Right.Right.Right.Left);
+            Assert.Equal(3, tree.Right.Right.Right.Right.Value);
         }
 
         [Fact]
         public void PruneTree_ShouldRemoveZeroSubtrees()
         {
-            // Uncomment when implemented
-            // var tree = new TreeNode(0,
-            //     new TreeNode(0,
-            //         new TreeNode(0),
-            //         new TreeNode(0)),
-            //     new TreeNode(1,
-            //         new TreeNode(0),
-            //         new TreeNode(1)));
+            var tree = new TreeNode(0,
+                new TreeNode(0,
+                    new TreeNode(0),
+                    new TreeNode(0)),
+                new TreeNode(1,
+                    new TreeNode(0),
+                    new TreeNode(1)));
 
-            // var pruned = TreeExercise.PruneTree(tree);
-            // Assert.Equal(0, pruned.Value);
-            // Assert.Null(pruned.Left); // Left subtree had no 1s
-            // Assert.NotNull(pruned.Right);
-            // Assert.Equal(1, pruned.Right.Value);
-
-            Assert.True(true, "Test ready for implementation");
+            var pruned = TreeExercise.PruneTree(tree);
+            Assert.Equal(0, pruned.Value);
+            Assert.Null(pruned.Left); // Left subtree had no 1s
+            Assert.NotNull(pruned.Right);
+            Assert.Equal(1, pruned.Right.Value);
         }
 
         [Fact]
         public void VerticalOrderTraversal_ShouldGroupByColumn()
         {
-            // Uncomment when implemented
-            // var tree = CreateBST();
-            // var result = TreeExercise.VerticalOrderTraversal(tree);
+            var tree = CreateBST();
+            var result = TreeExercise.VerticalOrderTraversal(tree);
 
-            // Assert.Equal(5, result.Count);
-            // Assert.Equal(new[] { 1 }, result[0]); // Column -2
-            // Assert.Equal(new[] { 2 }, result[1]); // Column -1
-            // Assert.Equal(new[] { 4, 3, 5 }, result[2]); // Column 0
-            // Assert.Equal(new[] { 6 }, result[3]); // Column 1
-            // Assert.Equal(new[] { 7 }, result[4]); // Column 2
-
-            Assert.True(true, "Test ready for implementation");
+            Assert.Equal(5, result.Count);
+            Assert.Equal(new[] { 1 }, result[0]); // Column -2
+            Assert.Equal(new[] { 2 }, result[1]); // Column -1
+            Assert.Equal(new[] { 4, 3, 5 }, result[2]); // Column 0
+            Assert.Equal(new[] { 6 }, result[3]); // Column 1
+            Assert.Equal(new[] { 7 }, result[4]); // Column 2
         }
 
         [Fact]
         public void ConstructBSTFromPreorder_ShouldBuildValidBST()
         {
-            // Uncomment when implemented
-            // int[] preorder = { 8, 5, 1, 7, 10, 12 };
-            // var tree = TreeExercise.ConstructBSTFromPreorder(preorder);
+            int[] preorder = { 8, 5, 1, 7, 10, 12 };
+            var tree = TreeExercise.ConstructBSTFromPreorder(preorder);
 
-            // Assert.Equal(8, tree.Value);
-            // Assert.Equal(5, tree.Left.Value);
-            // Assert.Equal(1, tree.Left.Left.Value);
-            // Assert.Equal(7, tree.Left.Right.Value);
-            // Assert.Equal(10, tree.Right.Value);
-            // Assert.Equal(12, tree.Right.Right.Value);
-
-            Assert.True(true, "Test ready for implementation");
+            Assert.Equal(8, tree.Value);
+            Assert.Equal(5, tree.Left.Value);
+            Assert.Equal(1, tree.Left.Left.Value);
+            Assert.Equal(7, tree.Left.Right.Value);
+            Assert.Equal(10, tree.Right.Value);
+            Assert.Equal(12, tree.Right.Right.Value);
         }
 
         [Fact]
         public void MaxPathSum_ShouldFindMaximumPath()
         {
-            // Uncomment when implemented
-            // var tree = new TreeNode(-10,
-            //     new TreeNode(9),
-            //     new TreeNode(20,
-            //         new TreeNode(15),
-            //         new TreeNode(7)));
+            var tree = new TreeNode(-10,
+                new TreeNode(9),
+                new TreeNode(20,
+                    new TreeNode(15),
+                    new TreeNode(7)));
 
-            // Assert.Equal(42, TreeExercise.MaxPathSum(tree)); // Path: 15->20->7
+            Assert.Equal(42, TreeExercise.MaxPathSum(tree)); // Path: 15->20->7
 
-            // var singleNode = new TreeNode(-3);
-            // Assert.Equal(-3, TreeExercise.MaxPathSum(singleNode));
-
-            Assert.True(true, "Test ready for implementation");
+            var singleNode = new TreeNode(-3);
+            Assert.Equal(-3, TreeExercise.MaxPathSum(singleNode));
         }
     }
 }

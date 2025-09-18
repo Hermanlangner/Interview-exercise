@@ -430,7 +430,6 @@ namespace Interview.Trees
             return BuildTreeHelper(preorder, inorder, 0, 0, inorder.Length - 1);
         }
 
-        private static int preorderIndex = 0;
         private static TreeNode BuildTreeHelper(int[] preorder, int[] inorder,
             int preStart, int inStart, int inEnd)
         {
