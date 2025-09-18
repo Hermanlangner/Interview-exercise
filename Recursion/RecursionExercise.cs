@@ -21,6 +21,7 @@ namespace Interview.Recursion
             // TODO: Implement this method recursively
             // Hint: Think about how you can reduce the problem size by dividing by 10
             // Don't forget the base case!
+            // Consider: What happens with negative numbers? Use Math.Abs()
             throw new NotImplementedException();
         }
 
@@ -35,6 +36,8 @@ namespace Interview.Recursion
         {
             // TODO: Implement this method recursively
             // Hint: Use modulo (%) to get the last digit and division to get the rest
+            // Base case: What happens when n becomes less than 10?
+            // Consider: Handle negative numbers with Math.Abs()
             throw new NotImplementedException();
         }
 
@@ -50,6 +53,7 @@ namespace Interview.Recursion
             // TODO: Implement this method recursively
             // Hint: Compare current element with max of remaining array
             // Base case: what happens when you reach the last element?
+            // Edge case: Consider throwing ArgumentException for null/empty array
             throw new NotImplementedException();
         }
 
@@ -73,6 +77,7 @@ namespace Interview.Recursion
             // TODO: Implement this helper method
             // Hint: At each step, you can add either '0' or '1'
             // Base case: when the string reaches length n, add it to results
+            // Recursive case: Make two recursive calls - one adding '0', one adding '1'
             throw new NotImplementedException();
         }
 
@@ -89,6 +94,7 @@ namespace Interview.Recursion
             // TODO: Implement this method recursively
             // Hint: Check if current element is less than or equal to next element
             // Base case: what happens when you reach the second-to-last element?
+            // Edge case: What about null or single-element arrays? (should return true)
             throw new NotImplementedException();
         }
 
@@ -104,7 +110,8 @@ namespace Interview.Recursion
         {
             // TODO: Implement this method recursively
             // Hint: Check the first character and recursively process the rest
-            // Base case: empty string
+            // Base case: empty string (check with string.IsNullOrEmpty())
+            // Consider: Use str.Substring(1) to get the rest of the string
             throw new NotImplementedException();
         }
 
@@ -127,8 +134,9 @@ namespace Interview.Recursion
         {
             // TODO: Implement this helper method using backtracking
             // Hint: Swap characters at each position with all positions after it
-            // Base case: when index reaches the end, add the permutation to results
+            // Base case: when index reaches the end (arr.Length - 1), add the permutation to results
             // Don't forget to swap back (backtrack) after recursive call
+            // You'll need a helper Swap method for swapping array elements
             throw new NotImplementedException();
         }
 
@@ -146,6 +154,7 @@ namespace Interview.Recursion
             // TODO: Implement this method recursively
             // Hint: At each step, you can either take 1 step or 2 steps
             // This is similar to Fibonacci sequence
+            // Base cases: n <= 0 returns 0, n == 1 returns 1, n == 2 returns 2
             // Note: This basic recursive solution will be slow for large n
             // Bonus: Can you optimize it with memoization?
             throw new NotImplementedException();
@@ -169,8 +178,9 @@ namespace Interview.Recursion
         {
             // TODO: Implement this helper method
             // Hint: At each index, you have two choices: include the element or exclude it
-            // Base case: when index reaches the end of array
-            // Remember to create a new list when adding to results (don't add reference to current)
+            // Base case: when index reaches the end of array (nums.Length)
+            // Remember to create a new list when adding to results: new List<int>(current)
+            // Don't forget to backtrack after including an element!
             throw new NotImplementedException();
         }
     }

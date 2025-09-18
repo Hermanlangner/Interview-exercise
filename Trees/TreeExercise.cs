@@ -29,6 +29,7 @@ namespace Interview.Trees
             // TODO: Implement this method
             // Hint: A node is a leaf if both left and right children are null
             // Use recursion to count leaves in left and right subtrees
+            // Base case: What should you return for a null node?
             throw new NotImplementedException();
         }
 
@@ -48,6 +49,7 @@ namespace Interview.Trees
             // TODO: Implement this method
             // Hint: Add current node value to sum of left and right subtrees
             // Don't forget the base case for null nodes
+            // Pattern: current.Value + recursive(left) + recursive(right)
             throw new NotImplementedException();
         }
 
@@ -68,6 +70,8 @@ namespace Interview.Trees
             // TODO: Implement this method
             // Hint: Be careful with nodes that have only one child
             // The minimum depth should be to a leaf node
+            // Special case: If a node has only one child, you must go through that child
+            // Use Math.Min() to compare depths of left and right subtrees
             throw new NotImplementedException();
         }
 
@@ -95,6 +99,8 @@ namespace Interview.Trees
             // TODO: Implement iterative in-order traversal
             // Hint: Push all left nodes to stack, then process node and go right
             // Continue until stack is empty and current node is null
+            // Pattern: Go left as far as possible, process node, then go right
+            // Use a 'current' variable to track the current node
             throw new NotImplementedException();
         }
 
@@ -118,6 +124,8 @@ namespace Interview.Trees
             // TODO: Implement zigzag level order traversal
             // Hint: Use a queue for level order, but alternate how you add to result
             // Consider using a flag to track direction or check if level number is odd/even
+            // You might want to use List.Reverse() for alternating levels
+            // Don't forget to handle the null root case!
             throw new NotImplementedException();
         }
 
@@ -138,6 +146,7 @@ namespace Interview.Trees
             // Hint: Calculate height of left and right subtrees
             // Check if difference is at most 1 AND both subtrees are balanced
             // Consider returning -1 to indicate unbalanced in helper method
+            // You'll need a helper method that returns height or -1 for unbalanced
             throw new NotImplementedException();
         }
 
@@ -158,6 +167,8 @@ namespace Interview.Trees
             // TODO: Implement this method
             // Hint: Use level-order traversal with a queue
             // Once you encounter a null node, all subsequent nodes must also be null
+            // Use a flag to track if you've seen a null node
+            // Queue should allow null nodes to be enqueued
             throw new NotImplementedException();
         }
 
@@ -178,6 +189,9 @@ namespace Interview.Trees
 
             // TODO: Implement this method
             // Hint: Use level-order traversal and track the maximum for each level
+            // Process all nodes at a level before moving to the next
+            // Use Math.Max() to find the maximum value
+            // Remember to handle null root
             throw new NotImplementedException();
         }
 
@@ -214,7 +228,9 @@ namespace Interview.Trees
             // TODO: Implement this helper method
             // Hint: Add current node to path, check if leaf and sum matches
             // Recursively check left and right subtrees
-            // Don't forget to remove the node from path when backtracking
+            // Don't forget to remove the node from path when backtracking (currentPath.RemoveAt)
+            // When adding to result, create a new list: new List<int>(currentPath)
+            // Remember: a leaf has both left and right as null
             throw new NotImplementedException();
         }
 
@@ -237,6 +253,8 @@ namespace Interview.Trees
             // TODO: Implement this method
             // Hint: Find the Lowest Common Ancestor (LCA) first
             // Then find distances from LCA to each node and sum them
+            // You'll need helper methods for finding LCA and finding distance from a node
+            // Return -1 if either node doesn't exist
             throw new NotImplementedException();
         }
 
@@ -267,6 +285,8 @@ namespace Interview.Trees
             // Hint: You can use recursion or iteration with a stack
             // For recursion: flatten left and right subtrees, then rearrange
             // Make sure to handle the connections properly
+            // Consider using a helper that returns the tail of the flattened list
+            // Remember to set left child to null after rearranging
             throw new NotImplementedException();
         }
 
@@ -287,6 +307,7 @@ namespace Interview.Trees
             // Hint: Use post-order traversal (process children before parent)
             // A subtree contains a 1 if the node is 1 OR any child contains a 1
             // Return null to remove a subtree
+            // Process children first, then decide whether to keep current node
             throw new NotImplementedException();
         }
 
@@ -316,6 +337,8 @@ namespace Interview.Trees
             // Hint: Use a dictionary to group nodes by horizontal distance
             // Consider using BFS with a queue that stores (node, distance) pairs
             // Sort the dictionary keys to get the correct order
+            // Use a Queue<(TreeNode node, int column)> for level-order traversal
+            // Track min and max columns to know the range
             throw new NotImplementedException();
         }
 
@@ -337,6 +360,8 @@ namespace Interview.Trees
             // Hint: First element is always the root
             // Use the BST property: left subtree has smaller values, right has larger
             // Consider using bounds to validate node placement
+            // Use a helper method with min/max bounds and an index reference
+            // Pass index by reference (use 'ref' keyword) to track position in array
             throw new NotImplementedException();
         }
 
@@ -367,6 +392,8 @@ namespace Interview.Trees
             // Hint: For each node, calculate the maximum path that goes through it
             // This includes: node only, node + left path, node + right path, node + both paths
             // Return the maximum sum that can be extended to the parent
+            // Use Math.Max(0, recursiveCall) to ignore negative paths
+            // Update maxSum with the best path through current node
             throw new NotImplementedException();
         }
 

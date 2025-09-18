@@ -2,6 +2,10 @@
 
 A comprehensive C# interview exercise focusing on Recursion and Tree data structures with examples, exercises, and tests.
 
+## Task
+- Select 1 basic, 1 intermediate from recursion + tree
+- None of these exercises are meant to trick you, they all have implementations with passing tests, but it's possible that there was an error in setting up, so if something feels incorrect, do what you think is correct and let us know.
+
 ## Pre-reading
 - https://www.freecodecamp.org/news/how-recursion-works-explained-with-flowcharts-and-a-video-de61f40cb7f9/
 - https://en.wikipedia.org/wiki/Tree_(abstract_data_type)
@@ -13,16 +17,20 @@ A comprehensive C# interview exercise focusing on Recursion and Tree data struct
 ```
 Interview-exercise/
 ├── README.md
+├── InterviewExercise.csproj      # Project file
+├── InterviewExercise.sln         # Solution file
 ├── Recursion/
-│   ├── RecursionExample.cs      # Fully implemented recursion examples
-│   ├── RecursionExercise.cs     # Exercises for candidates to implement
+│   ├── RecursionExample.cs      # Fully implemented recursion examples for learning
+│   ├── RecursionExercise.cs     # Exercises for candidates to implement (TODOs))
 │   └── RecursionTests.cs        # Unit tests for both examples and exercises
 └── Trees/
     ├── TreeNode.cs               # Tree node data structures
-    ├── TreeExample.cs            # Fully implemented tree algorithms
-    ├── TreeExercise.cs           # Exercises for candidates to implement
+    ├── TreeExample.cs            # Fully implemented tree algorithms for learning
+    ├── TreeExercise.cs           # Exercises for candidates to implement (TODOs)
     └── TreeTests.cs              # Unit tests for both examples and exercises
 ```
+
+
 
 ## Prerequisites
 
@@ -48,6 +56,12 @@ dotnet test
 
 # Run only the example tests (should all pass)
 dotnet test --filter "FullyQualifiedName~RecursionExampleTests|TreeExampleTests"
+
+# Run only exercise tests (will fail until implemented)
+dotnet test --filter "FullyQualifiedName~RecursionExerciseTests|TreeExerciseTests"
+
+# Run tests for a specific exercise
+dotnet test --filter "FullyQualifiedName~CountDigits"
 ```
 
 ## Setup Instructions
@@ -152,16 +166,25 @@ dotnet test /p:CollectCoverage=true
 - Review `RecursionExample.cs` for recursion patterns
 - Review `TreeExample.cs` for tree algorithm implementations
 - These contain fully working code with best practices
+- Run example tests to see them pass: `dotnet test --filter "RecursionExampleTests|TreeExampleTests"`
 
 #### 2. Implement the Exercises
 - Start with `RecursionExercise.cs` - implement all methods marked with `TODO`
 - Move on to `TreeExercise.cs` - implement tree algorithms
 - Methods are ordered by difficulty (basic → advanced → challenging)
+- Each TODO includes hints about the approach and edge cases to consider
 
 #### 3. Test Your Solutions
-- Uncomment the test code in the corresponding test files
-- Run the tests to verify your implementations
+- Tests are initially commented out in the test files
+- Uncomment the test code as you implement each method
+- Run the tests to verify your implementations: `dotnet test`
 - All tests should pass when correctly implemented
+
+#### 4. Important Notes
+- **DO NOT** look at or use the `*Solution.cs` files - these are for interviewers only
+- Each exercise method has detailed XML documentation explaining requirements
+- Pay attention to the hints in TODO comments - they guide you toward the solution
+- Handle edge cases (null inputs, empty collections, single elements)
 
 ### For Interviewers
 
@@ -169,6 +192,7 @@ dotnet test /p:CollectCoverage=true
 - **15-30 minutes**: Pick 2-3 basic exercises
 - **45-60 minutes**: Include 1-2 advanced exercises
 - **Take-home**: Assign the full exercise set
+- **Note**: Solution files are provided for reference (`*Solution.cs`)
 
 #### Difficulty Levels
 
@@ -194,18 +218,50 @@ dotnet test /p:CollectCoverage=true
 ## Tips for Success
 
 ### Recursion Tips
-1. Always identify the base case(s) first
-2. Ensure the recursive case reduces the problem size
-3. Consider using helper methods for cleaner interfaces
-4. Think about memoization for optimization
-5. Trace through small examples by hand
+1. **Always identify the base case(s) first** - What stops the recursion?
+2. **Ensure the recursive case reduces the problem size** - Must progress toward base case
+3. **Consider using helper methods** - Keep public interface clean while passing extra parameters
+4. **Think about memoization for optimization** - Cache results for expensive repeated calculations
+5. **Trace through small examples by hand** - Use n=0, 1, 2 to verify your logic
+6. **Watch for stack overflow** - Very deep recursion might need iterative solution
+7. **Common patterns to recognize:**
+   - Divide and conquer (split problem in half)
+   - Tree-like exploration (multiple recursive calls)
+   - Linear recursion (single recursive call)
+   - Tail recursion (recursive call is last operation)
 
 ### Tree Tips
-1. Consider both recursive and iterative approaches
-2. Understand different traversal methods and when to use them
-3. Draw out tree examples when solving problems
-4. Pay attention to null checks and edge cases
-5. Consider using additional data structures (queues, stacks, maps)
+1. **Master the basic traversals:**
+   - **In-order** (Left-Root-Right): Gives sorted order for BST
+   - **Pre-order** (Root-Left-Right): Good for copying/serializing trees
+   - **Post-order** (Left-Right-Root): Good for deleting/calculating sizes
+   - **Level-order** (BFS): Use Queue, good for level-by-level processing
+2. **Common tree patterns:**
+   - Many problems can be solved by modifying a traversal
+   - Height/depth problems often need max(left, right) + 1
+   - Path problems often need backtracking
+3. **BST properties to leverage:**
+   - Left subtree < root < right subtree
+   - In-order traversal gives sorted sequence
+   - Search is O(log n) if balanced
+4. **Edge cases to always consider:**
+   - Null root
+   - Single node tree
+   - Tree with only left or only right children
+   - Duplicate values (if relevant)
+5. **Useful techniques:**
+   - Return multiple values using tuples or helper classes
+   - Pass information down (parameters) and up (return values)
+   - Use parent pointers if needed (but try without first)
+
+### General Problem-Solving Approach
+1. **Understand the problem** - Ask clarifying questions
+2. **Work through examples** - Start with simple cases
+3. **Identify the pattern** - Is it traversal, search, manipulation, or analysis?
+4. **Choose your approach** - Recursive vs iterative, DFS vs BFS
+5. **Handle edge cases** - Null, empty, single element
+6. **Optimize if needed** - Time/space complexity improvements
+7. **Test thoroughly** - Use the provided tests to validate
 
 ## Common Issues and Solutions
 
@@ -214,6 +270,13 @@ dotnet test /p:CollectCoverage=true
 - If you have a different .NET version, update the `<TargetFramework>` in `InterviewExercise.csproj`
 - Restore packages: `dotnet restore`
 - Clean and rebuild: `dotnet clean && dotnet build`
+
+### Common Implementation Mistakes
+- **Infinite recursion**: Ensure base case is reachable and recursive calls progress toward it
+- **Off-by-one errors**: Be careful with array indices and loop bounds
+- **Null reference exceptions**: Always check for null before accessing properties
+- **Not handling empty collections**: Empty arrays/lists are valid inputs
+- **Forgetting to backtrack**: In problems that build up state, remember to undo changes
 
 ### Version Mismatch
 If you see errors about .NET version mismatch:
