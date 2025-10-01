@@ -30,7 +30,18 @@ namespace Interview.Trees
             // Hint: A node is a leaf if both left and right children are null
             // Use recursion to count leaves in left and right subtrees
             // Base case: What should you return for a null node?
-            throw new NotImplementedException();
+            if (root == null)
+            {
+                return 0;
+            }
+
+            if (root.Left == null && root.Right == null)
+            {
+                return 1;
+            }
+
+
+            return CountLeaves(root.Left) + CountLeaves(root.Right);
         }
 
         /// <summary>
@@ -50,7 +61,12 @@ namespace Interview.Trees
             // Hint: Add current node value to sum of left and right subtrees
             // Don't forget the base case for null nodes
             // Pattern: current.Value + recursive(left) + recursive(right)
-            throw new NotImplementedException();
+            if (root == null)
+            {
+                return 0;
+            }
+
+            return root.Value + SumOfNodes(root.Left) + SumOfNodes(root.Right);
         }
 
         /// <summary>
@@ -101,7 +117,21 @@ namespace Interview.Trees
             // Continue until stack is empty and current node is null
             // Pattern: Go left as far as possible, process node, then go right
             // Use a 'current' variable to track the current node
-            throw new NotImplementedException();
+            TreeNode current = root;
+
+            while (current != null || stack.Count > 0)
+            {
+                while (current != null)
+                {
+                    stack.Push(current);
+                    current = current.Left;
+                }
+                current = stack.Pop();
+                result.Add(current.Value);
+                current = current.Right;
+            }
+
+            return result;
         }
 
         /// <summary>
@@ -147,7 +177,34 @@ namespace Interview.Trees
             // Check if difference is at most 1 AND both subtrees are balanced
             // Consider returning -1 to indicate unbalanced in helper method
             // You'll need a helper method that returns height or -1 for unbalanced
-            throw new NotImplementedException();
+            return HeightUnbalancedHelper(root) != -1;
+        }
+
+        private static int HeightUnbalancedHelper(TreeNode node)
+        {
+            if (node == null)
+            {
+                return 0;
+            }
+
+            int left = HeightUnbalancedHelper(node.Left);
+            if (left == -1)
+            {
+                return -1;
+            }
+
+            int right = HeightUnbalancedHelper(node.Right);
+            if (right == -1)
+            {
+                return -1;
+            }
+
+            if (Math.Abs(left - right) > 1)
+            {
+                return -1;
+            }
+
+            return Math.Max(left, right) + 1;
         }
 
         /// <summary>
@@ -185,14 +242,38 @@ namespace Interview.Trees
         /// <returns>List containing the maximum value at each level</returns>
         public static List<int> LevelMaximums(TreeNode root)
         {
-            var result = new List<int>();
-
             // TODO: Implement this method
             // Hint: Use level-order traversal and track the maximum for each level
             // Process all nodes at a level before moving to the next
             // Use Math.Max() to find the maximum value
             // Remember to handle null root
-            throw new NotImplementedException();
+            var result = new List<int>();
+            if (root == null)
+            {
+                return result;
+            }
+
+            var q = new Queue<TreeNode>();
+            q.Enqueue(root);
+
+            while (q.Count > 0)
+            {
+                int levelCount = q.Count;
+                int maxVal = int.MinValue;
+
+                for (int i = 0; i < levelCount; i++)
+                {
+                    var node = q.Dequeue();
+                    maxVal = Math.Max(maxVal, node.Value);
+
+                    if (node.Left != null) q.Enqueue(node.Left);
+                    if (node.Right != null) q.Enqueue(node.Right);
+                }
+
+                result.Add(maxVal);
+            }
+
+            return result;
         }
 
         #endregion
@@ -231,7 +312,26 @@ namespace Interview.Trees
             // Don't forget to remove the node from path when backtracking (currentPath.RemoveAt)
             // When adding to result, create a new list: new List<int>(currentPath)
             // Remember: a leaf has both left and right as null
-            throw new NotImplementedException();
+            if (node == null)
+            {
+                return;
+            }
+
+            currentPath.Add(node.Value);
+
+            bool isLeaf = node.Left == null && node.Right == null;
+            if (isLeaf && remainingSum == node.Value)
+            {
+                result.Add(new List<int>(currentPath));
+            }
+            else
+            {
+                int next = remainingSum - node.Value;
+                PathsWithSumHelper(node.Left, next, currentPath, result);
+                PathsWithSumHelper(node.Right, next, currentPath, result);
+            }
+
+            currentPath.RemoveAt(currentPath.Count - 1);
         }
 
         /// <summary>
@@ -255,7 +355,68 @@ namespace Interview.Trees
             // Then find distances from LCA to each node and sum them
             // You'll need helper methods for finding LCA and finding distance from a node
             // Return -1 if either node doesn't exist
-            throw new NotImplementedException();
+            var lca = FindLca(root, val1, val2);
+            if (lca == null)
+            {
+                return -1;
+            }
+
+            int d1 = DistanceFrom(lca, val1);
+            int d2 = DistanceFrom(lca, val2);
+
+            if (d1 == -1 || d2 == -1)
+            {
+                return -1;
+            }
+
+            return d1 + d2;
+        }
+
+        private static TreeNode FindLca(TreeNode node, int v1, int v2)
+        {
+            if (node == null)
+            {
+                return null;
+            }
+            if (node.Value == v1 || node.Value == v2)
+            {
+                return node;
+            }
+
+            var left = FindLca(node.Left, v1, v2);
+            var right = FindLca(node.Right, v1, v2);
+
+            if (left != null && right != null)
+            {
+                return node;
+            }
+            return left ?? right;
+        }
+
+        private static int DistanceFrom(TreeNode node, int target)
+        {
+            if (node == null)
+            {
+                return -1;
+            }
+            if (node.Value == target)
+            {
+                return 0;
+            }
+
+            int left = DistanceFrom(node.Left, target);
+            if (left != -1)
+            {
+                return left + 1;
+            }
+
+            int right = DistanceFrom(node.Right, target);
+            if (right != -1)
+            {
+                return right + 1;
+            }
+
+            return -1;
         }
 
         #endregion
@@ -287,7 +448,31 @@ namespace Interview.Trees
             // Make sure to handle the connections properly
             // Consider using a helper that returns the tail of the flattened list
             // Remember to set left child to null after rearranging
-            throw new NotImplementedException();
+            TreeNode FlattenAndReturnTail(TreeNode node)
+            {
+                if (node == null)
+                {
+                    return null;
+                }
+
+                TreeNode leftTail = FlattenAndReturnTail(node.Left);
+                TreeNode rightTail = FlattenAndReturnTail(node.Right);
+
+                if (leftTail != null)
+                {
+                    leftTail.Right = node.Right;
+                    node.Right = node.Left;
+                    node.Left = null;
+                }
+                else
+                {
+                    node.Left = null;
+                }
+
+                return rightTail ?? leftTail ?? node;
+            }
+
+            _ = FlattenAndReturnTail(root);
         }
 
         /// <summary>

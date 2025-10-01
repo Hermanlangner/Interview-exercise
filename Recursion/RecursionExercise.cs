@@ -22,6 +22,16 @@ namespace Interview.Recursion
             // Hint: Think about how you can reduce the problem size by dividing by 10
             // Don't forget the base case!
             // Consider: What happens with negative numbers? Use Math.Abs()
+            n = Math.Abs(n);
+            if (n == 0)
+            {
+                return 1;
+            }
+            if (n < 10)
+            {
+                return 1;
+            }
+            return 1 + CountDigits(n / 10);
             throw new NotImplementedException();
         }
 
@@ -38,6 +48,12 @@ namespace Interview.Recursion
             // Hint: Use modulo (%) to get the last digit and division to get the rest
             // Base case: What happens when n becomes less than 10?
             // Consider: Handle negative numbers with Math.Abs()
+            n = Math.Abs(n);
+            if (n < 10)
+            {
+                return n;
+            }
+            return (n % 10) + SumOfDigits(n / 10);
             throw new NotImplementedException();
         }
 
@@ -54,7 +70,18 @@ namespace Interview.Recursion
             // Hint: Compare current element with max of remaining array
             // Base case: what happens when you reach the last element?
             // Edge case: Consider throwing ArgumentException for null/empty array
-            throw new NotImplementedException();
+            if (arr == null || arr.Length == 0)
+            {
+                throw new ArgumentException("Array cannot be null or empty");
+            }
+
+            if (index == arr.Length - 1)
+            {
+                return arr[index];
+            }
+
+            int maxOfRest = FindMax(arr, index + 1);
+            return Math.Max(arr[index], maxOfRest);
         }
 
         /// <summary>
@@ -78,7 +105,14 @@ namespace Interview.Recursion
             // Hint: At each step, you can add either '0' or '1'
             // Base case: when the string reaches length n, add it to results
             // Recursive case: Make two recursive calls - one adding '0', one adding '1'
-            throw new NotImplementedException();
+            if (current.Length == n)
+            {
+                result.Add(current);
+                return;
+            }
+
+            GenerateBinaryHelper(n, current + "0", result);
+            GenerateBinaryHelper(n, current + "1", result);
         }
 
         /// <summary>
@@ -95,7 +129,22 @@ namespace Interview.Recursion
             // Hint: Check if current element is less than or equal to next element
             // Base case: what happens when you reach the second-to-last element?
             // Edge case: What about null or single-element arrays? (should return true)
-            throw new NotImplementedException();
+            if (arr == null || arr.Length <= 1)
+            {
+                return true;
+            }
+
+            if (index == arr.Length - 1)
+            {
+                return true;
+            }
+
+            if (arr[index] > arr[index + 1])
+            {
+                return false;
+            }
+
+            return IsSorted(arr, index + 1);
         }
 
         /// <summary>
